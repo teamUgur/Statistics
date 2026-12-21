@@ -84,7 +84,7 @@ msb = ssb / df_b
 
 # SSW
 
-ssw = np.sum([len(g) - 1 * np.var(g, ddof=1) for g in groups])
+ssw = np.sum([(len(g) - 1) * np.var(g, ddof=1) for g in groups])
 df_w = np.sum(n) - m
 msw = ssw / df_w
 

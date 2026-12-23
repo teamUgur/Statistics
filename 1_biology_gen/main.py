@@ -4,6 +4,7 @@ import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
 import scipy.stats as stats
+from scipy.stats import tukey_hsd
 
 # 2) made a starting table
 
@@ -14,7 +15,7 @@ specs = {
 }
 
 df = pd.DataFrame(specs, index=["A", "B", "C", "D"])
-df.index.name = "Терапия"
+df.index.name = "Therapy"
 
 # 3) Hypotesis
 
@@ -107,3 +108,13 @@ anova_table = pd.DataFrame(
     },
     index=["Therapy", "Residuals"],
 )
+
+# Tukey HSD
+
+res = tukey_hsd(*[groups[k] for k in df.index])
+print(res)
+
+# Binferonni
+
+k = len(df.index) * (len(df.index) - 1) // 2  # 6
+alpha_bonf = ALPHA / k  # 0.00833

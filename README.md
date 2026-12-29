@@ -1,0 +1,1 @@
+Started this training on 20.12.2026
